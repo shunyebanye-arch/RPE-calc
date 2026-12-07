@@ -1,0 +1,361 @@
+<title>トレーニングプログラム全体像</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one readable column, sections like a training manual; day colors follow IPF plate colors (25 red, 20 blue, 15 yellow, 10 green). */
+:root {
+  --bg: #f6f7f8; --paper: #ffffff; --fg: #1b1f24; --muted: #5b6570; --line: #dde2e7;
+  --accent: #23425f; --accent-soft: #e6edf4;
+  --plate-a: #c8312f; --plate-b: #2457a6; --plate-c: #d9a400; --plate-d: #2e8b4a;
+  --ok: #2e7d46; --warn: #9a6a00;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-head: "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Sans", sans-serif;
+  --font-num: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121519; --paper: #1a1f25; --fg: #e8ecf0; --muted: #9aa5b1; --line: #2d353e;
+  --accent: #9cc0e4; --accent-soft: #22303d;
+  --plate-a: #ef6461; --plate-b: #6f9fe8; --plate-c: #f0c53c; --plate-d: #5cc27f;
+  --ok: #6fcf8d; --warn: #e6b44a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121519; --paper: #1a1f25; --fg: #e8ecf0; --muted: #9aa5b1; --line: #2d353e;
+  --accent: #9cc0e4; --accent-soft: #22303d;
+  --plate-a: #ef6461; --plate-b: #6f9fe8; --plate-c: #f0c53c; --plate-d: #5cc27f;
+  --ok: #6fcf8d; --warn: #e6b44a; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.75; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 40px; }
+header { display: flex; flex-direction: column; gap: 10px; border-bottom: 3px solid var(--fg); padding-bottom: 20px; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; color: var(--muted); font-weight: 500; }
+h1 { font-family: var(--font-head); font-weight: 900; font-size: clamp(28px, 6vw, 40px); line-height: 1.25; margin: 0; text-wrap: balance; }
+.lede { margin: 0; max-width: 62ch; }
+h2 { font-family: var(--font-head); font-weight: 700; font-size: 22px; margin: 0 0 4px; text-wrap: balance; display: flex; align-items: baseline; gap: 10px; }
+h2 .no { font-family: var(--font-num); font-size: 14px; color: var(--accent); }
+h3 { font-size: 16px; font-weight: 700; margin: 20px 0 6px; }
+p { margin: 0 0 10px; max-width: 68ch; }
+section { display: flex; flex-direction: column; gap: 8px; }
+ul { margin: 0 0 10px; padding-left: 1.3em; max-width: 68ch; }
+li { margin: 2px 0; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--muted); font-size: 12px; letter-spacing: .04em; background: var(--accent-soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.n { white-space: nowrap; font-family: var(--font-num); font-size: 13px; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.kv div { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; min-width: 0; }
+.kv b { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
+.kv span { font-family: var(--font-head); font-weight: 700; font-size: 20px; }
+.days { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.day { background: var(--paper); border: 1px solid var(--line); border-top: 6px solid var(--plate); border-radius: 6px; padding: 14px 16px; min-width: 0; }
+.day h3 { margin: 0 0 8px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.day h3 .tag { font-family: var(--font-num); color: var(--plate); }
+.day table { font-size: 13.5px; }
+.day th, .day td { padding: 6px 8px; }
+.a { --plate: var(--plate-a); } .b { --plate: var(--plate-b); } .c { --plate: var(--plate-c); } .d { --plate: var(--plate-d); }
+.note { border-left: 3px solid var(--accent); padding: 8px 12px; background: var(--accent-soft); border-radius: 0 6px 6px 0; max-width: 68ch; }
+.note p:last-child { margin: 0; }
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps li { counter-increment: s; position: relative; padding-left: 2.2em; margin: 6px 0; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: .1em; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--accent); color: var(--paper); font-size: 12px; display: grid; place-items: center; font-family: var(--font-num); }
+.phase { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--paper); }
+.phase div { padding: 12px 14px; border-right: 1px solid var(--line); min-width: 0; }
+.phase div:last-child { border-right: 0; }
+.phase .now { background: var(--accent-soft); }
+.phase b { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
+.phase strong { display: block; font-family: var(--font-head); font-size: 16px; }
+.phase small { color: var(--muted); }
+.ok { color: var(--ok); font-weight: 500; }
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; max-width: 68ch; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+@media (max-width: 480px) { dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">パワーリフティング 93kg級 ・ 2026年12月7日時点</span>
+  <h1>トレーニングプログラム全体像</h1>
+  <p class="lede">2029年にマスターズ1(40〜49歳)・93kg級で、去年のベスト(トータル575kg)を超えることを目指すプログラムです。このページだけで、目的・長期計画・毎週のメニュー・重量の決め方・進め方のルールがすべてわかるように書いています。</p>
+</header>
+
+<section>
+  <h2><span class="no">01</span>リフターと現在地</h2>
+  <div class="kv">
+    <div><b>年齢・階級</b><span>37歳 / 83〜93kg級</span></div>
+    <div><b>体重・体脂肪</b><span>約84kg / 約20%</span></div>
+    <div><b>去年のベスト</b><span class="num">575kg</span></div>
+    <div><b>現在のe1RM合計</b><span class="num">520kg</span></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>種目</th><th>2025年秋のベスト(体重85kg)</th><th>現在のe1RM(2026年11月末)</th><th>去年比</th></tr></thead>
+    <tbody>
+      <tr><td>スクワット(SQ)</td><td class="n">217.5kg</td><td class="n">192.2kg</td><td class="n">88%</td></tr>
+      <tr><td>ベンチプレス(BP)</td><td class="n">135kg(止めあり)</td><td class="n">129.0kg</td><td class="n">96%</td></tr>
+      <tr><td>デッドリフト(DL)</td><td class="n">222.5kg</td><td class="n">199.1kg</td><td class="n">89%</td></tr>
+      <tr><td><b>トータル</b></td><td class="n"><b>575kg</b></td><td class="n"><b>520.3kg</b></td><td class="n"><b>90%</b></td></tr>
+    </tbody>
+  </table></div>
+  <p>約1年のブランクのあと、2026年11月3日に再開しました。最初の4週間(ブロック1)で、e1RMの合計は約497kgから520kgに伸びています。体脂肪の20%は体感の値で、まだ計測していません。</p>
+</section>
+
+<section>
+  <h2><span class="no">02</span>長期目標</h2>
+  <ul>
+    <li><b>2029年、マスターズ1の93kg級でデビューする</b>(1989年生まれ。年齢区分は生まれた年で決まるため、2029年から出場できる見込み。出る大会の規定で要確認)</li>
+    <li><b>健康を優先する</b>。93kgまで体重を増やさず、普段の体重88〜90kg・体脂肪15〜16%で出る。計量前の水抜きはしない</li>
+    <li><b>除脂肪量を約68kgから約74〜75kgに増やす</b>(2年あまりで+6〜7kg)</li>
+    <li><b>トータル575kgを超える</b></li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">03</span>フェーズ(数か月単位の流れ)</h2>
+  <div class="phase">
+    <div class="now"><b>2026年11月〜2027年2月上旬</b><strong>減量 ← 今</strong><small>85 → 81.5kg、体脂肪 20 → 16%</small></div>
+    <div><b>2027年2月〜2028年8月</b><strong>ゆっくり増量</strong><small>増量4か月+維持1か月を繰り返す。81.5 → 88〜90kg</small></div>
+    <div><b>2028年秋〜冬</b><strong>筋力を上げる</strong><small>体重は維持。試合向けに重い練習を増やす</small></div>
+    <div><b>2029年</b><strong>マスターズ1</strong><small>普段の体重88〜90kgで出場</small></div>
+  </div>
+  <p>増量期の途中で、練習を兼ねて試合に1〜2回出ます。</p>
+</section>
+
+<section>
+  <h2><span class="no">04</span>プログラムの構造</h2>
+  <p>トレーニングは<b>5週間を1ブロック</b>として組みます。ブロックの中で強度を少しずつ上げ、5週目に疲れを抜き、次のブロックでは新しい記録をもとに重量を決め直します。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>週</th><th>SQ・DLの強度</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td class="n">W1</td><td class="n">RPE 7</td><td>あと3回できる重さ。フォームを確かめる</td></tr>
+      <tr><td class="n">W2</td><td class="n">RPE 7.5</td><td></td></tr>
+      <tr><td class="n">W3</td><td class="n">RPE 8</td><td>あと2回できる重さ</td></tr>
+      <tr><td class="n">W4</td><td class="n">RPE 8.5</td><td>一番きつい週。最終セットだけRPE9まで可</td></tr>
+      <tr><td class="n">W5</td><td class="n">RPE 6</td><td>ディロード。SQ・DLのセット数は半分、補助種目は2セット</td></tr>
+    </tbody>
+  </table></div>
+  <p>現在は<b>ブロック2</b>(2026年12月7日〜2027年1月10日)です。</p>
+</section>
+
+<section>
+  <h2><span class="no">05</span>1週間の構成</h2>
+  <p>月・水・金・土の週4回、1回60〜90分。BPは月・水・金に中1日空けて週3回行います。重いSQの翌日にDLを置かず、DLとRDLも別の日に分けています。</p>
+  <p>休憩は、SQ・BP・DLが3〜4分、補助種目が1.5〜2分。「SS」(スーパーセット)は、2種目を交互に行い時間を短くする方法です。</p>
+  <div class="days">
+    <div class="day a">
+      <h3><span class="tag">A</span>月曜 — SQ+BP</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>種目</th><th>セット×回数</th><th>強度</th></tr></thead>
+        <tbody>
+          <tr><td>SQ</td><td class="n">4×6</td><td class="n">週のRPE</td></tr>
+          <tr><td>BP 10/8/5</td><td class="n">4セット</td><td>06参照</td></tr>
+          <tr><td>レッグエクステンション(なければスミスマシンスクワット 3×8〜10)</td><td class="n">3×12〜15</td><td class="n">RPE8</td></tr>
+          <tr><td>チェストサポートロウ</td><td class="n">3×10〜12</td><td class="n">RPE8</td></tr>
+          <tr><td>SS:サイドレイズ ⇔ ケーブルクランチ</td><td class="n">各3×12〜15</td><td class="n">RPE8</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="day b">
+      <h3><span class="tag">B</span>水曜 — DL+BP</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>種目</th><th>セット×回数</th><th>強度</th></tr></thead>
+        <tbody>
+          <tr><td>DL</td><td class="n">3×5</td><td class="n">週のRPE</td></tr>
+          <tr><td>BP 10/8/5</td><td class="n">4セット</td><td>06参照</td></tr>
+          <tr><td>ラットプルダウン(または懸垂)</td><td class="n">3×8〜12</td><td class="n">RPE8</td></tr>
+          <tr><td>インクラインDBプレス(またはスミスのインクラインBP)</td><td class="n">3×10〜12</td><td class="n">RPE8</td></tr>
+          <tr><td>ハンマーカール(またはDBカール)</td><td class="n">3×10〜12</td><td class="n">RPE8</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="day c">
+      <h3><span class="tag">C</span>金曜 — ポーズSQ+BP</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>種目</th><th>セット×回数</th><th>強度</th></tr></thead>
+        <tbody>
+          <tr><td>ポーズSQ(ボトムで2秒止める)</td><td class="n">4×5〜6</td><td class="n">週のRPE −0.5</td></tr>
+          <tr><td>BP 10/8/5</td><td class="n">4セット</td><td>06参照</td></tr>
+          <tr><td>ルーマニアンDL(RDL)</td><td class="n">3×8〜10</td><td class="n">RPE8</td></tr>
+          <tr><td>SS:レッグカール ⇔ 腹筋(アブローラー/ハンギングレッグレイズ)</td><td class="n">各3×10〜15</td><td class="n">RPE8</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="day d">
+      <h3><span class="tag">D</span>土曜 — 上半身の補助</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>種目</th><th>セット×回数</th><th>強度</th></tr></thead>
+        <tbody>
+          <tr><td>OHP(立って行うショルダープレス)</td><td class="n">3×8</td><td class="n">RPE8</td></tr>
+          <tr><td>ワンハンドDBロウ</td><td class="n">3×10〜12</td><td class="n">RPE8</td></tr>
+          <tr><td>ディップス(三頭筋に違和感がある日はプレスダウン)</td><td class="n">3×8〜12</td><td class="n">RPE8</td></tr>
+          <tr><td>SS:プレスダウン ⇔ フェイスプル</td><td class="n">各3×12〜15</td><td class="n">RPE8</td></tr>
+          <tr><td>SS:サイドレイズ ⇔ レッグカール</td><td class="n">各3×12〜15</td><td class="n">RPE8</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <p>週の本番セット数は<span class="num">74</span>(A 20 / B 16 / C 17 / D 21)。</p>
+  <h3>器具がないときの代わりの種目</h3>
+  <ul>
+    <li><b>レッグエクステンション</b> → スミスマシンスクワット 3×8〜10 → ブルガリアンスクワット 3×8 の順で選ぶ</li>
+    <li><b>レッグカール</b>(膝を曲げる種目で代える。RDLでは代わりにならない) → ケーブルレッグカール → スライダー/バランスボールのレッグカール → DBライイングレッグカール。つま先をすねの方に引き寄せて行うと、ふくらはぎがつりにくい</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">06</span>メイン種目の進め方</h2>
+  <h3>SQ・DL:RPEで重量を決める</h3>
+  <ol class="steps">
+    <li>これまでの記録からe1RM(推定1RM)を出す。e1RM = 挙げた重量 ÷ RPEチャートの係数</li>
+    <li>その週のRPEと回数に合う係数をe1RMに掛けて、重量を決める(2.5kg単位に丸める)</li>
+    <li>1セット目のRPEが目標より1以上低ければ重量を上げ、高ければ下げる</li>
+    <li>同じRPEでより重い重量を扱えたら、e1RMが上がった=進歩</li>
+  </ol>
+  <p>例:SQのe1RMが192kgなら、RPE7で6回の重量は192×0.787≒<span class="num">150kg</span>。</p>
+  <p>今のブロック(減量期・増量期)では、回数とセット数は固定です(SQ 4×6、ポーズSQ 4×5〜6、DL 3×5)。筋力を上げるブロックでだけ、メインの前に<b>トップシングル</b>(その週のRPEで1回)を入れ、メインを SQ 4×3〜4 / DL 3×3 に変えます。</p>
+
+  <h3>BP:10/8/5プログラム</h3>
+  <p>BPはRPEではなく、成功か失敗かで進めます。週3回(月・水・金)、各4セット。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>結果</th><th>次回</th></tr></thead>
+    <tbody>
+      <tr><td>4セットとも目標の回数を完遂</td><td><b>+2.5kg</b>(回数はそのまま)</td></tr>
+      <tr><td>1セットでも目標の回数に届かない</td><td><b>同じ重量で回数を1段下げる</b>(10 → 8 → 5)</td></tr>
+      <tr><td>5回でも届かない</td><td><b>10回に戻す</b>。重量は「そのサイクル最初の10回の重量+5kg」から再スタート</td></tr>
+    </tbody>
+  </table></div>
+  <p>例:95×10×4 クリア → 97.5×10×4 失敗 → 97.5×8×4 クリア → 100×8×4 … → 105×8×4 失敗 → 105×5×4 クリア → 107.5×5 → 110×5(ここまでブロック1の実績) → 次は112.5×5×4。</p>
+  <ul>
+    <li>BPは毎回SQ・DLのあとに行い、条件を揃える</li>
+    <li><b>ディロード週</b>は、予定重量の約90%で2セット。成功・失敗の判定はしない</li>
+    <li><b>見直すきっかけ</b>:肘・上腕三頭筋の痛みが再発したとき、または2サイクル続けて伸びが止まったときは、水曜を軽めの止めありベンチ(3×5 @RPE7)に替える</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">07</span>補助種目の進め方</h2>
+  <ul>
+    <li><b>各3セット</b>(ディロード週は2セット)。減量中もセット数は減らさない</li>
+    <li><b>強度はRPE8</b>(あと2回できる)。最後のセットだけRPE9まで可</li>
+    <li><b>ダブルプログレッション</b>:全セットでレップ範囲の上限(例:3×10〜12なら12回)に届いたら、次回は重量を上げる(上半身 +1〜2.5kg、下半身 +2.5〜5kg)。ダンベルの刻みが大きいときは、回数を15回ほどまで伸ばしてから上げる</li>
+  </ul>
+  <h3>部位ごとの週のセット数</h3>
+  <p>主役として使う種目は1セット、補助的に使う種目は0.5セットとして数えています(例:BP 1セット = 胸1・三頭0.5・肩前部0.5)。筋肥大には、主な部位で週10セット以上が目安です。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>部位</th><th>週のセット数</th><th>評価</th></tr></thead>
+    <tbody>
+      <tr><td>胸</td><td class="n">16.5</td><td class="ok">十分(BP週3回)</td></tr>
+      <tr><td>三頭</td><td class="n">15</td><td class="ok">十分</td></tr>
+      <tr><td>臀部</td><td class="n">14〜15.5</td><td class="ok">十分(SQ・DL・RDL)</td></tr>
+      <tr><td>四頭</td><td class="n">12.5</td><td class="ok">十分</td></tr>
+      <tr><td>背中(広背筋・中背部)</td><td class="n">12</td><td class="ok">十分</td></tr>
+      <tr><td>肩前部</td><td class="n">12</td><td class="ok">十分(プレス系で入る)</td></tr>
+      <tr><td>ハム</td><td class="n">10.5</td><td class="ok">十分</td></tr>
+      <tr><td>脊柱起立筋</td><td class="n">8.5</td><td>SQ・DLで足りる</td></tr>
+      <tr><td>二頭・肩側部</td><td class="n">各7.5</td><td>やや少ない。増量期に各+3セット</td></tr>
+      <tr><td>肩後部</td><td class="n">6</td><td>やや少ない</td></tr>
+      <tr><td>腹筋</td><td class="n">6</td><td>直接の種目。SQ・DLでも使う</td></tr>
+      <tr><td>カーフ</td><td class="n">0</td><td>パワーリフティングへの影響が小さいため入れない</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="no">08</span>予定どおりにいかないとき</h2>
+  <dl>
+    <dt>日をずらす</dt><dd>順番を変えずに後ろへずらす(A → B → C → D)。SQの日のあとはDLの日まで1日空け、BPの日同士も1日空ける</dd>
+    <dt>週3回しか行けない</dt><dd>D日を休みにする。OHPとディップスだけB日の最後に足してもよい</dd>
+    <dt>時間が足りない</dt><dd>表の下の種目から削る。SQ・DL・BPは削らない</dd>
+    <dt>疲れが溜まっている</dt><dd>同じ重量が2週続けてRPE+1以上重い、睡眠が6時間未満の日が続く場合は、補助種目を1セットずつ減らす</dd>
+    <dt>痛み・違和感</dt><dd>アップで確かめ、違和感が3/10を超える、またはセットごとに強くなるならその種目を中止。しびれや脚に広がる痛みがあれば受診する</dd>
+    <dt>体調不良</dt><dd>症状が首から上だけなら軽めに、熱・せき・体の痛みがあれば休む。熱は下がって丸1日たつまで休む</dd>
+  </dl>
+  <div class="note"><p><b>プログラムを変えるのはブロックの切り替え時だけ</b>。例外は、ケガ・痛み、予定の都合で日をずらすとき、記録のデータで明らかな問題が見えたとき。</p></div>
+</section>
+
+<section>
+  <h2><span class="no">09</span>食事</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>項目</th><th>減量期(今)</th><th>増量期(2027年2月〜)</th></tr></thead>
+    <tbody>
+      <tr><td>カロリー</td><td>維持カロリー −300〜400kcal</td><td>維持カロリー +200〜300kcal。4か月増量したら1か月は維持</td></tr>
+      <tr><td>体重の変化</td><td>週0.3〜0.4kg減。週0.5kgを超えて落ちたら食べる量を増やす</td><td>月0.4〜0.5kg増</td></tr>
+      <tr><td>たんぱく質</td><td colspan="2">約180g/日(体重×2.2g)。肉・魚・卵・乳製品・大豆・プロテインで約160g、残りは主食から。ゼラチン・コラーゲンは数えない</td></tr>
+      <tr><td>脂質</td><td colspan="2">1日50〜70g以上(減らしすぎない)</td></tr>
+      <tr><td>炭水化物</td><td colspan="2">トレーニングの日の前後にしっかり摂る</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>e1RMが2週続けて5%以上落ちたら、トレーニングは変えず、カロリーのマイナス幅を縮める</li>
+    <li>増量期にウエストが体重より早く増えたら、カロリーを100〜200kcal減らす</li>
+    <li>ディロード週や体調不良のときは、維持カロリーまで戻してよい</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">10</span>記録すること</h2>
+  <ul>
+    <li><b>毎回のトレーニング</b>:種目・重量・回数・セット数・RPE(メイン種目は必須、補助種目は回数を数字で)</li>
+    <li><b>体重</b>:週3回、朝のトイレのあと</li>
+    <li><b>ウエスト・腕・胸・太ももの周り、写真</b>:4週ごと</li>
+    <li><b>体組成(InBodyなど)</b>:フェーズの切り替えごと</li>
+    <li><b>血液検査</b>:年1回(血圧・脂質・血糖)</li>
+  </ul>
+  <p>記録はGitHubのリポジトリ(training_logフォルダ)に保存し、e1RMは自動で計算しています。</p>
+</section>
+
+<section>
+  <h2><span class="no">11</span>今週(ブロック2・W1・RPE7)の重量</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>種目</th><th>重量×回数×セット</th><th>根拠</th></tr></thead>
+    <tbody>
+      <tr><td>SQ</td><td class="n">150×6×4</td><td>e1RM 192.2kg</td></tr>
+      <tr><td>DL</td><td class="n">160×5×3</td><td>e1RM 199.1kg</td></tr>
+      <tr><td>ポーズSQ</td><td class="n">132.5×6×4(5回なら135)</td><td>ポーズSQのe1RM 171.5kg</td></tr>
+      <tr><td>BP 10/8/5</td><td class="n">112.5×5×4</td><td>110×5×4をクリアしたため</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="no">12</span>増量期に入るときに足すもの</h2>
+  <ul>
+    <li>D日に、サイドレイズとカールを1種目ずつ追加(各3セット。肩側部・二頭を週10セット以上に)</li>
+    <li>BPが5回の日だけ、任意でケーブルフライ 2×12〜15</li>
+    <li>三頭筋の種目(ディップス・プレスダウン)を、肘と三頭筋の状態を見て組み直す</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">13</span>用語</h2>
+  <dl>
+    <dt>RPE</dt><dd>きつさの目安。10は限界、9はあと1回、8はあと2回、7はあと3回できる状態</dd>
+    <dt>e1RM</dt><dd>推定1RM。挙げた重量・回数・RPEから計算した「1回だけ挙げられる重さ」</dd>
+    <dt>ディロード</dt><dd>重量とセット数を下げて、溜まった疲れを抜く週</dd>
+    <dt>ポーズSQ</dt><dd>しゃがんだ一番下で2秒止めてから立ち上がるスクワット</dd>
+    <dt>RDL</dt><dd>ルーマニアンデッドリフト。膝をほぼ伸ばしたまま、お尻を後ろに引いて下ろす。ハムとお尻の種目</dd>
+    <dt>SS</dt><dd>スーパーセット。2種目を休憩を挟みつつ交互に行う</dd>
+    <dt>10/8/5</dt><dd>BPの進め方。成功で重量を上げ、失敗で回数を10 → 8 → 5と下げる</dd>
+    <dt>トップシングル</dt><dd>メインの前に、重い重量を1回だけ挙げるセット。筋力ブロックでだけ使う</dd>
+  </dl>
+</section>
+
+<section>
+  <h2><span class="no">14</span>根拠</h2>
+  <ul>
+    <li><b>セット数</b>:部位ごとの週のセット数が多いほど筋肥大は大きく、週10セット以上で効果がはっきり出る。増やすほど上乗せは小さくなる(Schoenfeld, Ogborn, Krieger 2017、Pelland et al. 2024)</li>
+    <li><b>頻度</b>:ボリュームが同じなら頻度の差は小さい。週2回以上に分けると1回のセット数を抑えられる(Schoenfeld et al. 2016・2019)</li>
+    <li><b>追い込み</b>:限界に近いほど効果は高いが、毎回限界まで追い込む上乗せは小さく疲労が増える(Refalo et al. 2023、Robinson et al. 2024)</li>
+    <li><b>回数</b>:限界近くまでやれば6〜30回で筋肥大の効果はほぼ同じ。筋力は重い重量ほど伸びやすい(Schoenfeld et al. 2017)</li>
+    <li><b>休憩</b>:2〜3分以上の方が総ボリュームを保ちやすい(Schoenfeld et al. 2016、Singer et al. 2024)</li>
+    <li><b>減量中</b>:カロリー不足が1日約500kcalを超えると除脂肪量が増えにくい(Murphy & Koehler 2022)</li>
+    <li><b>たんぱく質</b>:効果は体重1kgあたり約1.6gでほぼ頭打ち。減量中は多めにする(Morton et al. 2018)</li>
+  </ul>
+  <p>各研究の要旨は記憶にもとづくまとめで、原文での確認はしていません。</p>
+</section>
+
+<footer>
+  <p>このページは training_log の PROGRAM.md と ROADMAP.md(2026年12月7日時点)をまとめたものです。プログラムを変えたときは、このページも更新します。</p>
+</footer>
+</div>
