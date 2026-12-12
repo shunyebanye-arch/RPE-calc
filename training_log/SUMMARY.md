@@ -38,6 +38,7 @@
 ## セッション
 
 ### 2026-12-12
+_B2W1 土曜 D日+取り残し。強い疲労。ディップス・腹筋は途中で中止。レッグカールは未実施_
 
 | 種目 | 重量 | レップ×セット | RPE | e1RM | メモ |
 |---|---|---|---|---|---|
@@ -45,8 +46,16 @@
 | OHP | 47.5 | 8×3 | 8 |  | @8で停止(前日BP) 前回@8〜9より軽く |
 | DBRow | 35 | 12×3 | 9.5 |  | 片手 |
 | LateralRaise | 10 | 12×3 |  |  |  |
+| FacePull | 35 | 15×3 |  |  | 15rep到達 → 次回40kg |
+| Pushdown | 25 | 12×3 |  |  |  |
+| Dips | 0 | 10×1 |  |  | 自重 1set目 |
+| Dips | 0 | 5×1 |  |  | 2set目で中止(腕の疲労) |
+| HangingLegRaise | 0 | 10×1 |  |  | ケーブルクランチの代わり 1set目 |
+| HangingLegRaise | 0 | 6×1 |  |  | 2set目 |
+| HangingLegRaise | 0 | 5×1 |  |  | 3set目 攣りそうで中止 |
+| AbWheel | 0 | 6×2 |  |  | 攣って中止 |
 
-ボリューム: RDL 3,450kg, OHP 1,140kg, DBROW 1,260kg, LATERALRAISE 360kg
+ボリューム: RDL 3,450kg, OHP 1,140kg, DBROW 1,260kg, LATERALRAISE 360kg, FACEPULL 1,575kg, PUSHDOWN 900kg, DIPS 0kg, HANGINGLEGRAISE 0kg, ABWHEEL 0kg
 
 ### 2026-12-11
 _B2W1 C日(金)。BPとポーズSQのみ。RDL・ロウ・レッグカール/腹筋は未実施_
